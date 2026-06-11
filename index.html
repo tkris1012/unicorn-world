@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#ffd6ec">
+<title>🦄 ユニコーンワールド</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="game"></canvas>
+
+<!-- 縦持ちのときの案内 -->
+<div id="orientation-overlay">
+  <div class="rotate-icon">📱➡️🔄</div>
+  <p>スマホを よこに してね!</p>
+</div>
+
+<!-- タイトル画面 -->
+<div id="start-overlay">
+  <div class="title-box">
+    <h1>🦄 ユニコーンワールド</h1>
+    <p class="subtitle">ユニコーンに のって たからものを あつめよう!</p>
+    <button id="start-btn">ぼうけんに しゅっぱつ! ✨</button>
+  </div>
+  <div class="floaties" aria-hidden="true">
+    <span>🌈</span><span>⭐</span><span>💖</span><span>🦋</span><span>🌸</span><span>✨</span>
+  </div>
+</div>
+
+<!-- ゲーム中のHUD -->
+<div id="hud" class="hidden">
+  <div id="collect-counter">⭐ <span id="collect-count">0</span></div>
+  <div id="hud-buttons">
+    <button id="btn-dex" class="hud-btn">📖<small>ずかん</small></button>
+    <button id="btn-dress" class="hud-btn">👗<small>きせかえ</small></button>
+  </div>
+</div>
+
+<!-- バーチャルジョイスティック -->
+<div id="joystick" class="hidden">
+  <div id="joystick-base"></div>
+  <div id="joystick-stick"></div>
+</div>
+
+<!-- 拾ったときのポップアップ -->
+<div id="popup-container"></div>
+
+<!-- ずかんパネル -->
+<div id="panel-dex" class="panel hidden">
+  <div class="panel-inner">
+    <div class="panel-header">
+      <h2>📖 たからもの ずかん</h2>
+      <button class="close-btn" data-close="panel-dex">✖</button>
+    </div>
+    <div id="dex-grid"></div>
+  </div>
+</div>
+
+<!-- きせかえパネル -->
+<div id="panel-dress" class="panel hidden">
+  <div class="panel-inner">
+    <div class="panel-header">
+      <h2>👗 きせかえ</h2>
+      <button class="close-btn" data-close="panel-dress">✖</button>
+    </div>
+    <div id="dress-content"></div>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
